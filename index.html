@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Listening Lab · SMA N 3 Semarang | Mr. Maulana Dias Putra</title>
+    <!-- Font & Icons -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Custom CSS -->
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        background: linear-gradient(145deg, #f8fafc 0%, #eef2f6 100%);
+        color: #1e293b;
+        line-height: 1.6;
+        padding: 2rem 1.5rem;
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border-radius: 40px;
+        box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.1);
+        padding: 2rem 2rem 2.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+
+      /* header identitas */
+      .identity {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border-bottom: 3px solid #1e3a5f;
+        padding-bottom: 1.2rem;
+        margin-bottom: 2rem;
+      }
+
+      .school-icon {
+        background: #1e3a5f;
+        width: 55px;
+        height: 55px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.8rem;
+        box-shadow: 0 10px 15px -5px rgba(30, 58, 95, 0.3);
+      }
+
+      .identity h1 {
+        font-size: 1.9rem;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        color: #0f2b43;
+      }
+
+      .identity .city {
+        font-weight: 500;
+        color: #3a5f7a;
+        margin-top: 4px;
+        font-size: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* materi card */
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1.5rem;
+      }
+
+      .section-title i {
+        font-size: 1.8rem;
+        color: #1e3a5f;
+        background: white;
+        padding: 10px;
+        border-radius: 16px;
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.02);
+      }
+
+      .section-title h2 {
+        font-weight: 600;
+        font-size: 1.7rem;
+        color: #1e293b;
+      }
+
+      .materi-card {
+        background: white;
+        border-radius: 28px;
+        padding: 1.8rem 2rem;
+        margin-bottom: 2.5rem;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+      }
+
+      .materi-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.2rem;
+        flex-wrap: wrap;
+      }
+
+      .materi-header h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #0f2b43;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-tts {
+        background: #eef6ff;
+        border: none;
+        color: #1e3a5f;
+        padding: 0.6rem 1.2rem;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 1px solid rgba(30, 58, 95, 0.2);
+      }
+
+      .btn-tts:hover {
+        background: #1e3a5f;
+        color: white;
+        border-color: #1e3a5f;
+      }
+
+      .btn-tts i {
+        font-size: 1rem;
+      }
+
+      .materi-text {
+        background: #f9fcff;
+        padding: 1.5rem;
+        border-radius: 20px;
+        border-left: 6px solid #2d6a8f;
+        font-size: 1.1rem;
+        color: #1e3a4f;
+        margin-bottom: 0.5rem;
+        line-height: 1.7;
+      }
+
+      /* Listening Soal */
+      .soal-item {
+        background: white;
+        border-radius: 24px;
+        padding: 1.6rem 1.8rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        transition: all 0.2s;
+        border: 1px solid rgba(0, 0, 0, 0.02);
+      }
+
+      .soal-header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 1.2rem;
+        flex-wrap: wrap;
+      }
+
+      .soal-num {
+        background: #1e3a5f;
+        color: white;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-weight: 700;
+      }
+
+      .soal-audio-btn {
+        background: transparent;
+        border: 1.5px solid #1e3a5f;
+        color: #1e3a5f;
+        padding: 0.5rem 1.3rem;
+        border-radius: 40px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: 0.15s;
+      }
+
+      .soal-audio-btn:hover {
+        background: #1e3a5f;
+        color: white;
+      }
+
+      .soal-audio-btn i {
+        font-size: 0.9rem;
+      }
+
+      .soal-teks {
+        background: #f4f9fd;
+        padding: 1.2rem 1.5rem;
+        border-radius: 18px;
+        margin: 1rem 0 1.2rem 0;
+        font-style: italic;
+        border: 1px dashed #6c9eb3;
+        color: #16404f;
+      }
+
+      .opsi {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1rem;
+        margin: 1.2rem 0 0.8rem;
+      }
+
+      .opsi label {
+        background: #f1f6fa;
+        padding: 0.8rem 1rem;
+        border-radius: 50px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 500;
+        border: 1px solid transparent;
+        transition: 0.1s ease;
+        cursor: pointer;
+      }
+
+      .opsi label:hover {
+        background: #e3ecf3;
+        border-color: #6b9ab0;
+      }
+
+      input[type="radio"] {
+        accent-color: #1e3a5f;
+        width: 18px;
+        height: 18px;
+      }
+
+      .jawab-btn {
+        margin-top: 1.2rem;
+        background: #dceaf2;
+        border: none;
+        padding: 0.7rem 1.8rem;
+        border-radius: 40px;
+        font-weight: 600;
+        color: #0e3b4e;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid #acc1ce;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .jawab-btn:hover {
+        background: #1e3a5f;
+        color: white;
+        border-color: #1e3a5f;
+      }
+
+      .feedback {
+        margin-top: 1rem;
+        padding: 0.7rem 1.2rem;
+        border-radius: 50px;
+        font-weight: 500;
+        display: inline-block;
+      }
+
+      .feedback.benar {
+        background: #dff0d8;
+        color: #1e4a2c;
+      }
+
+      .feedback.salah {
+        background: #ffebec;
+        color: #a42c2c;
+      }
+
+      /* footer */
+      .footer {
+        margin-top: 3rem;
+        text-align: center;
+        color: #4f6f7f;
+        border-top: 1px solid #cbd5e1;
+        padding-top: 1.8rem;
+        font-size: 0.95rem;
+      }
+
+      .footer i {
+        color: #b22234;
+      }
+
+      @media (max-width: 650px) {
+        .container {
+          padding: 1.5rem;
+        }
+        .identity h1 {
+          font-size: 1.5rem;
+        }
+      }
+
+      /* tombol stop all speech */
+      .stop-speech {
+        background: #f1f3f5;
+        border: 1px solid #b0c4ce;
+        border-radius: 40px;
+        padding: 0.6rem 1.3rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+        margin-left: 1rem;
+      }
+
+      .stop-speech:hover {
+        background: #e2e9f0;
+      }
+
+      .global-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        margin-bottom: 1rem;
+      }
+
+      .small-note {
+        font-size: 0.85rem;
+        color: #4b6a7c;
+        margin-left: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- IDENTITAS SMA N 3 SEMARANG -->
+      <div class="identity">
+        <div class="school-icon">
+          <i class="fas fa-headphones-alt"></i>
+        </div>
+        <div>
+          <h1>SMA N 3 SEMARANG | Mr. Maulana Dias Putra</h1>
+          <div class="city">
+            <i class="fas fa-map-pin"></i> Listening Laboratory · Bahasa Inggris
+          </div>
+        </div>
+      </div>
+
+      <!-- GLOBAL TTS CONTROL (stop) -->
+      <div class="global-controls">
+        <div class="stop-speech" id="stopAllSpeechBtn">
+          <i class="fas fa-stop-circle"></i> Stop semua suara
+        </div>
+        <span class="small-note"
+          ><i class="fas fa-volume-up"></i> Text-to-Speech support</span
+        >
+      </div>
+
+      <!-- MATERI LISTENING (dilengkapi TTS) -->
+      <div class="section-title">
+        <i class="fas fa-book-open"></i>
+        <h2>Materi Pokok</h2>
+      </div>
+
+      <div class="materi-card">
+        <div class="materi-header">
+          <h3>
+            <i class="fas fa-microphone-alt" style="color: #1e3a5f"></i>
+            Listening Strategy: Main Idea & Details
+          </h3>
+          <button class="btn-tts" id="ttsMateriBtn">
+            <i class="fas fa-volume-up"></i> Dengarkan Materi
+          </button>
+        </div>
+        <div class="materi-text" id="materiText">
+          <strong>♦ Short Conversation – Main Idea ♦</strong><br />
+          When listening to a short dialogue, focus on the gist. Ask yourself:
+          what is the relationship between the speakers? What are they mainly
+          discussing? Details like time, place, or opinion support the main
+          idea. Today we will practice a conversation about environmental
+          volunteer activity.
+        </div>
+        <p style="color: #3b6e8c; margin-top: 8px; font-size: 0.9rem">
+          <i class="fas fa-info-circle"></i> Tekan tombol untuk mendengarkan
+          materi melalui Text-to-Speech.
+        </p>
+      </div>
+
+      <!-- LISTENING SOAL (3 soal + TTS per soal) -->
+      <div class="section-title" style="margin-top: 1rem">
+        <i class="fas fa-puzzle-piece"></i>
+        <h2>Soal Listening</h2>
+      </div>
+
+      <!-- SOAL 1 -->
+      <div class="soal-item" id="soal1">
+        <div class="soal-header">
+          <span class="soal-num">1</span>
+          <button class="soal-audio-btn tts-soal-btn" data-soal-id="1">
+            <i class="fas fa-headphones"></i> Putar Soal 1
+          </button>
+        </div>
+        <div class="soal-teks" id="soalTeks1">
+          “Woman: The river cleanup is this Saturday, right? Man: Yes, at 8 AM
+          near the old bridge. They need volunteers to collect trash. Woman:
+          I'll bring some gloves and bags.”
+          <br /><span style="font-weight: 500; display: block; margin-top: 8px"
+            >Question: What are the speakers planning?</span
+          >
+        </div>
+        <div class="opsi">
+          <label
+            ><input type="radio" name="soal1" value="A" /> A. A sports
+            event</label
+          >
+          <label
+            ><input type="radio" name="soal1" value="B" /> B. An environmental
+            project</label
+          >
+          <label
+            ><input type="radio" name="soal1" value="C" /> C. A school
+            meeting</label
+          >
+          <label
+            ><input type="radio" name="soal1" value="D" /> D. A birthday
+            party</label
+          >
+        </div>
+        <button class="jawab-btn" data-soal="1" data-jawaban="B">
+          <i class="fas fa-check-circle"></i> Cek Jawaban
+        </button>
+        <div id="feedback1" class="feedback"></div>
+      </div>
+
+      <!-- SOAL 2 -->
+      <div class="soal-item" id="soal2">
+        <div class="soal-header">
+          <span class="soal-num">2</span>
+          <button class="soal-audio-btn tts-soal-btn" data-soal-id="2">
+            <i class="fas fa-headphones"></i> Putar Soal 2
+          </button>
+        </div>
+        <div class="soal-teks" id="soalTeks2">
+          “Man: I missed the announcement. When is the biology field trip?
+          Woman: It’s on Friday, but we have to submit a permission form by
+          Wednesday. Man: Thanks, I’ll ask my parents to sign it tonight.”
+          <br /><span style="font-weight: 500; display: block; margin-top: 8px"
+            >Question: What must be done before Wednesday?</span
+          >
+        </div>
+        <div class="opsi">
+          <label
+            ><input type="radio" name="soal2" value="A" /> A. Pay the fee</label
+          >
+          <label
+            ><input type="radio" name="soal2" value="B" /> B. Return the
+            textbook</label
+          >
+          <label
+            ><input type="radio" name="soal2" value="C" /> C. Submit permission
+            form</label
+          >
+          <label
+            ><input type="radio" name="soal2" value="D" /> D. Buy field
+            equipment</label
+          >
+        </div>
+        <button class="jawab-btn" data-soal="2" data-jawaban="C">
+          <i class="fas fa-check-circle"></i> Cek Jawaban
+        </button>
+        <div id="feedback2" class="feedback"></div>
+      </div>
+
+      <!-- SOAL 3 -->
+      <div class="soal-item" id="soal3">
+        <div class="soal-header">
+          <span class="soal-num">3</span>
+          <button class="soal-audio-btn tts-soal-btn" data-soal-id="3">
+            <i class="fas fa-headphones"></i> Putar Soal 3
+          </button>
+        </div>
+        <div class="soal-teks" id="soalTeks3">
+          “Girl: How did you do on the history presentation? Boy: Pretty good, I
+          focused on the causes of World War I. The teacher said my visual aids
+          helped. Girl: Great! I'm up next week.”
+          <br /><span style="font-weight: 500; display: block; margin-top: 8px"
+            >Question: What subject is the boy's presentation about?</span
+          >
+        </div>
+        <div class="opsi">
+          <label
+            ><input type="radio" name="soal3" value="A" /> A. Geography</label
+          >
+          <label
+            ><input type="radio" name="soal3" value="B" /> B. History</label
+          >
+          <label><input type="radio" name="soal3" value="C" /> C. Art</label>
+          <label
+            ><input type="radio" name="soal3" value="D" /> D. Literature</label
+          >
+        </div>
+        <button class="jawab-btn" data-soal="3" data-jawaban="B">
+          <i class="fas fa-check-circle"></i> Cek Jawaban
+        </button>
+        <div id="feedback3" class="feedback"></div>
+      </div>
+
+      <!-- identitas footer -->
+      <div class="footer">
+        <i class="fas fa-graduation-cap"></i> SMA N 3 Semarang – English
+        Listening Lab <br />
+        <span style="letter-spacing: 2px">✸</span> Oleh: Maulana Dias Putra
+        <span style="letter-spacing: 2px">✸</span>
+      </div>
+    </div>
+
+    <!-- JavaScript (TTS + koreksi) -->
+    <script>
+      (function () {
+        "use strict";
+
+        // --- TEXT TO SPEECH (dengan pengecekan) ---
+        let speechSynthesis = window.speechSynthesis;
+        let utterance = null;
+
+        // Fungsi utama TTS
+        function speakText(text, lang = "en-US") {
+          // Hentikan speech yang sedang berlangsung
+          if (speechSynthesis.speaking) {
+            speechSynthesis.cancel();
+          }
+          if (!text || text.trim() === "") return;
+          utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = lang;
+          utterance.rate = 0.95;
+          utterance.pitch = 1;
+          utterance.volume = 1;
+          speechSynthesis.speak(utterance);
+        }
+
+        // Stop all
+        function stopSpeech() {
+          if (speechSynthesis.speaking) {
+            speechSynthesis.cancel();
+          }
+        }
+
+        // --- Event Listener : Stop semua ---
+        document
+          .getElementById("stopAllSpeechBtn")
+          .addEventListener("click", function () {
+            stopSpeech();
+          });
+
+        // --- TTS untuk Materi (tombol) ---
+        document
+          .getElementById("ttsMateriBtn")
+          .addEventListener("click", function () {
+            const materiDiv = document.getElementById("materiText");
+            // mengambil teks bersih tanpa tag html
+            const rawText = materiDiv.innerText || materiDiv.textContent;
+            speakText(rawText, "en-US");
+          });
+
+        // --- TTS untuk setiap Soal: menggunakan teks di dalam .soal-teks ---
+        const ttsSoalBtns = document.querySelectorAll(".tts-soal-btn");
+        ttsSoalBtns.forEach((btn) => {
+          btn.addEventListener("click", function (e) {
+            const soalId = this.dataset.soalId; // '1', '2', '3'
+            const teksSoal = document.getElementById(`soalTeks${soalId}`);
+            if (teksSoal) {
+              const teksBersih = teksSoal.innerText || teksSoal.textContent;
+              speakText(teksBersih, "en-US");
+            }
+          });
+        });
+
+        // --- Fitur CEK JAWABAN ---
+        const jawabBtns = document.querySelectorAll(".jawab-btn");
+
+        function setFeedback(soalId, isCorrect, jawabanBenar = null) {
+          const feedbackDiv = document.getElementById(`feedback${soalId}`);
+          feedbackDiv.style.display = "block"; // tampilkan
+          if (isCorrect) {
+            feedbackDiv.className = "feedback benar";
+            feedbackDiv.innerHTML =
+              '<i class="fas fa-check"></i> Benar! Jawaban tepat.';
+          } else {
+            feedbackDiv.className = "feedback salah";
+            let msg = `<i class="fas fa-times"></i> Maaf, jawaban salah.`;
+            if (jawabanBenar) {
+              msg += ` Jawaban benar: ${jawabanBenar}`;
+            }
+            feedbackDiv.innerHTML = msg;
+          }
+        }
+
+        jawabBtns.forEach((btn) => {
+          btn.addEventListener("click", function (e) {
+            const soal = this.dataset.soal; // '1'
+            const jawabanBenar = this.dataset.jawaban; // 'B', 'C', dll
+
+            // Dapatkan radio button group berdasarkan nama 'soal1', 'soal2', dst
+            const radioName = `soal${soal}`;
+            const radioButtons = document.getElementsByName(radioName);
+            let selectedValue = null;
+            for (let radio of radioButtons) {
+              if (radio.checked) {
+                selectedValue = radio.value;
+                break;
+              }
+            }
+
+            if (!selectedValue) {
+              // beri tahu pilih jawaban dulu
+              const feedbackDiv = document.getElementById(`feedback${soal}`);
+              feedbackDiv.className = "feedback salah";
+              feedbackDiv.innerHTML =
+                '<i class="fas fa-exclamation-triangle"></i> Pilih jawaban terlebih dahulu.';
+              return;
+            }
+
+            // Cek kecocokan
+            const isCorrect = selectedValue === jawabanBenar;
+            setFeedback(soal, isCorrect, jawabanBenar);
+          });
+        });
+
+        // --- Inisialisasi feedback kosong, supaya ada style default? sudah di css ---
+        // Hapus kemungkinan feedback lama tidak terlihat
+
+        // --- tambahan: pastikan tidak ada konflik speech saat cepat click; sudah pakai cancel ---
+        // Untuk menghindar error speech ganda, tambahkan fallback jika API tidak ada.
+        if (!window.speechSynthesis) {
+          alert(
+            "Browser Anda tidak mendukung Web Speech API. Silakan gunakan Chrome/Edge/Safari terbaru.",
+          );
+          // disable tombol tts
+          const allTts = document.querySelectorAll(
+            ".btn-tts, .soal-audio-btn, .stop-speech",
+          );
+          allTts.forEach((el) => (el.disabled = true));
+        }
+
+        // --- sedikit sentuhan: Animasi identitas dan default feedback disembunyikan ---
+        // Sembunyikan feedback kosong di awal
+        const allFeedback = document.querySelectorAll(".feedback");
+        allFeedback.forEach((fb) => {
+          fb.innerHTML = ""; // kosongkan
+          fb.className = "feedback"; // reset class
+        });
+      })();
+    </script>
+
+    <!-- Tambahan kecil: supaya feedback tidak muncul langsung dengan background tanpa teks -->
+    <style>
+      .feedback {
+        padding: 0.5rem 1.2rem;
+        margin-top: 0.8rem;
+        border-radius: 40px;
+        display: inline-block;
+        font-size: 0.95rem;
+        transition: 0.1s;
+      }
+      .feedback:empty {
+        display: none;
+      }
+    </style>
+  </body>
+</html>
